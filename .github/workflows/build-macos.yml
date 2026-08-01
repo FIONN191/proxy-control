@@ -1,0 +1,51 @@
+name: Build macOS Alpha
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify Swift
+        run: swift --version
+
+      - name: Run tests
+        run: swift test
+
+      - name: Build signed app and DMG
+        run: ./scripts/build-dmg.zsh
+
+      - name: Verify arm64 artifact
+        run: |
+          file dist/ProxyControl.app/Contents/MacOS/ProxyControlApp
+          codesign --verify --deep --strict dist/ProxyControl.app
+          hdiutil verify dist/ProxyControl-macOS-arm64.dmg
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProxyControl-macOS-arm64
+          path: dist/ProxyControl-macOS-arm64.dmg
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" \
+              --title "代理中控 $GITHUB_REF_NAME" \
+              --generate-notes
+          gh release upload "$GITHUB_REF_NAME" \
+            dist/ProxyControl-macOS-arm64.dmg \
+            --clobber

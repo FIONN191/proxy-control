@@ -7,7 +7,7 @@ DIST_DIR="$PROJECT_ROOT/dist"
 APP_BUNDLE="$DIST_DIR/ProxyControl.app"
 EXECUTABLE_SOURCE="$PROJECT_ROOT/.build/arm64-apple-macosx/release/ProxyControlApp"
 
-if [[ ! -d "$EXTERNAL_VOLUME" ]]; then
+if [[ "${GITHUB_ACTIONS:-false}" != "true" && ! -d "$EXTERNAL_VOLUME" ]]; then
   print -u2 "SN580 1TB Media 未挂载，停止持久构建。"
   exit 1
 fi

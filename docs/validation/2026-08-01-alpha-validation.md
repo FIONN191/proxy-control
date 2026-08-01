@@ -38,3 +38,4 @@
 - 本地 Alpha 使用 ad-hoc 签名，没有 Apple Developer ID 公证。
 - `spctl` 可能因缺少 Developer ID/公证而拒绝，这是预期限制；不通过脚本绕过系统确认。
 - GitHub Actions 会重复运行测试、构建固定文件名 DMG 并校验产物。
+- 外置盘挂载检查只用于本机持久构建；GitHub Actions 使用临时 Runner 工作区。

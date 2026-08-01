@@ -47,17 +47,15 @@ fi
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundleName</key>
-  <string>ProxyControl</string>
+  <string>代理中控</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>0.1.0-alpha</string>
+  <string>0.1.1-alpha</string>
   <key>CFBundleVersion</key>
   <string>1</string>
   <key>LSMinimumSystemVersion</key>
   <string>14.0</string>
-  <key>LSUIElement</key>
-  <true/>
   <key>NSAppleEventsUsageDescription</key>
   <string>代理中控需要只读识别星云当前节点，并在用户点击后启动受保护的 Terminal 会话。</string>
   <key>NSHumanReadableCopyright</key>

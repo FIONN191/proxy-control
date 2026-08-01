@@ -2,9 +2,9 @@
 
 [下载 macOS Apple Silicon 安装包](https://github.com/FIONN191/proxy-control/releases/latest/download/ProxyControl-macOS-arm64.dmg)
 
-macOS 菜单栏代理编排工具：Claude Code、Claude Desktop 和 Claude 专用 Chrome 固定走星云“澳洲-住宅1”，普通浏览器与 YouTube 同时继续使用 Clash Verge 的高速节点。
+macOS 桌面代理编排工具：提供标准主窗口、Dock 图标和菜单栏盾牌入口。Claude Code、Claude Desktop 和 Claude 专用 Chrome 固定走星云“澳洲-住宅1”，普通浏览器与 YouTube 同时继续使用 Clash Verge 的高速节点。
 
-> 当前为 `0.1.0-alpha`。安装包已可运行，但真实“澳洲-住宅1”双路径仍需用户在自己的星云登录状态下完成首次现场验收。
+> 当前为 `0.1.1-alpha`。安装包已可运行，但真实“澳洲-住宅1”双路径仍需用户在自己的星云登录状态下完成首次现场验收。
 
 ## 它解决什么
 
@@ -19,11 +19,13 @@ macOS 菜单栏代理编排工具：Claude Code、Claude Desktop 和 Claude 专�
 1. 退出已经普通启动的 Claude Code、Claude Desktop 和 Claude 浏览器窗口。
 2. 打开星云加速器，手动选择并连接“澳洲-住宅1”，保持星云主窗口可见。代理中控不会替你选择或切换星云节点。
 3. 打开 Clash Verge，保持系统代理模式；Clash TUN 不需要开启。
-4. 下载 DMG，把“代理中控”拖到 `Applications`，然后启动菜单栏盾牌图标。
+4. 下载 DMG，把“代理中控”拖到 `Applications`，弹出 DMG，然后从“应用程序”打开。启动后会显示普通主窗口、Dock 图标和菜单栏盾牌。
 5. 点击“进入保护模式”。只有星云节点、TUN、Claude 网关、Clash 物理接口和系统代理检查成立时才显示完整保护。
 6. 从 App 内按钮启动 Claude Code、Claude Desktop 或“Claude 浏览器”。浏览器入口使用独立 Chrome Profile，需要你在该 Profile 中自行登录并安装 Claude 扩展。
 
 使用期间可以手动切换 Clash 普通节点，也可以点击“切到最低延迟”；不要在星云客户端中切换、重连或测速澳洲住宅节点。
+
+关闭主窗口不会退出 App，也不会停止后台监控；可以点击 Dock 图标，或从菜单栏盾牌中选择“打开主窗口”重新显示。需要结束进程时，请使用界面或 App 菜单中的“退出代理中控”。
 
 ## 状态说明
 

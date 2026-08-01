@@ -1,8 +1,17 @@
+import AppKit
 import ProxyControlCore
 import SwiftUI
 
+enum ControlPanelPresentation {
+    case mainWindow
+    case menuBar
+}
+
 struct MenuContentView: View {
     @ObservedObject var model: AppModel
+    let presentation: ControlPanelPresentation
+
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         ScrollView {
@@ -17,7 +26,14 @@ struct MenuContentView: View {
             }
             .padding(16)
         }
-        .frame(width: 430, height: 680)
+        .frame(
+            minWidth: 430,
+            idealWidth: presentation == .mainWindow ? 520 : 430,
+            maxWidth: presentation == .mainWindow ? .infinity : 430,
+            minHeight: presentation == .mainWindow ? 600 : 680,
+            idealHeight: presentation == .mainWindow ? 760 : 680,
+            maxHeight: presentation == .mainWindow ? .infinity : 680
+        )
         .background(Color(nsColor: .windowBackgroundColor))
     }
 
@@ -216,6 +232,13 @@ struct MenuContentView: View {
             Button("复制脱敏诊断") { model.copyRedactedDiagnostic() }
                 .buttonStyle(.borderless)
             Spacer()
+            if presentation == .menuBar {
+                Button("打开主窗口") {
+                    openWindow(id: "main")
+                    NSApplication.shared.activate(ignoringOtherApps: true)
+                }
+                .buttonStyle(.borderless)
+            }
             Button("退出代理中控") { model.quit() }
                 .buttonStyle(.borderless)
                 .disabled(!model.canQuit)
